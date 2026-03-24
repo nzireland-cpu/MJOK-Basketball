@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Michael Joseph O'Keeffe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .contact-section {
+      background: var(--black);
+      padding: 100px 60px;
+    }
+
+    .contact-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-content {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--white);
+    }
+
+    .contact-content a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-content a:hover {
+      color: var(--gold-light);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--mid);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: var(--white);
+      padding: 12px 16px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      transition: border 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, 0.05);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit {
+      background: var(--gold);
+      color: var(--black);
+      padding: 12px 24px;
+      border: none;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 12px;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .contact-section {
+        padding: 60px 24px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="../index.html" class="nav-brand">MJO'K</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="timeline.html">Timeline</a></li>
+    <li><a href="schedule.html">Schedule</a></li>
+    <li><a href="stats.html">Stats</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="hero" style="grid-template-columns: 1fr; min-height: 50vh; background: var(--green);">
+  <div class="hero-left" style="padding: 80px 60px; background: var(--green);">
+    <h1 class="hero-name" style="margin: 0;">Get in <span>Touch</span></h1>
+    <p class="hero-tagline" style="margin-top: 20px;">Interested? Let's talk.</p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="storm-bar">
+  <div class="ticker">
+    <span>✉️ QUESTIONS? LETS CONNECT ✉️ COACHING INQUIRIES WELCOME ✉️ OPPORTUNITIES AWAITED ✉️</span>
+    <span>✉️ QUESTIONS? LETS CONNECT ✉️ COACHING INQUIRIES WELCOME ✉️ OPPORTUNITIES AWAITED ✉️</span>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-content">
+            <a href="mailto:michael@example.com">michael@example.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Phone</div>
+          <div class="contact-content">
+            +1 (555) 123-4567
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-content">
+            Available for Opportunities<br>
+            Regional & National
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Social</div>
+          <div class="contact-content">
+            <a href="https://twitter.com" target="_blank">Twitter</a><br>
+            <a href="https://instagram.com" target="_blank">Instagram</a><br>
+            <a href="https://youtube.com" target="_blank">YouTube</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Inquire About</div>
+          <div class="contact-content">
+            College Recruitment<br>
+            Tournament Appearances<br>
+            Training Availability<br>
+            Speaking Engagements
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Title / Organization</label>
+          <input type="text" id="title" name="title" placeholder="Coach, Scout, Parent, etc.">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your inquiry..." required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Additional Info -->
+    <div style="border-top: 1px solid rgba(201, 168, 76, 0.2); padding-top: 60px;">
+      <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); margin-bottom: 20px; letter-spacing: 0.05em;">Quick Response</h3>
+      <p style="font-size: 15px; line-height: 1.8; color: rgba(245, 240, 232, 0.8); max-width: 600px;">
+        Thank you for your interest in Michael O'Keeffe. Whether you're a coach interested in recruitment, a scout evaluating tape, a parent with questions, or someone interested in collaborating—we look forward to hearing from you. Please expect a response within 24-48 hours of your inquiry.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND BLOCK -->
+<section class="brand-block">
+  <h2 class="brand-tagline">Built in the Storm</h2>
+  <p class="brand-sub">Let's build the next chapter together. Excellence is collaborative.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">MJO'K</div>
+  <div class="footer-links">
+    <a href="https://twitter.com" target="_blank">Twitter</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="mailto:michael@example.com">Email</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-heritage">🇮🇪 🇵🇹 Built in the Storm</div>
+</footer>
+
+<script>
+  // Simple form handling (you can integrate with a backend service later)
+  document.querySelector('.contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you! Your message has been sent. We will get back to you soon.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Joseph O'Keeffe – Built in the Storm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8de;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --green: #1a3a2a;
+    --orange: #d4541a;
+    --mid: #2a2a2a;
+    --grey: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .heritage-flags {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.2s;
+  }
+
+  .flag {
+    font-size: 28px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: 0.9;
+    color: var(--white);
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.4s;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--gold-light);
+    margin-top: 20px;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.8s;
+  }
+
+  .stat {
+    border-left: 2px solid var(--gold);
+    padding-left: 14px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  /* RIGHT PANEL */
+  .hero-right {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    position: relative;
+  }
+
+  .number-bg {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 380px;
+    color: rgba(255,255,255,0.025);
+    right: -30px;
+    bottom: -60px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.5s;
+  }
+
+  .hero-bio {
+    font-size: clamp(15px, 1.6vw, 18px);
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.85);
+    max-width: 480px;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.7s;
+  }
+
+  .hero-bio strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding: 14px 28px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.9s;
+  }
+
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* STORM BAR */
+  .storm-bar {
+    background: var(--orange);
+    padding: 14px 50px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .story-left {
+    background: var(--cream);
+    color: var(--black);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--orange);
+    opacity: 0.4;
+    max-width: 60px;
+  }
+
+  .story-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+
+  .story-headline em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .story-body {
+    font-size: 16px;
+    line-height: 1.85;
+    font-weight: 300;
+    color: #333;
+    max-width: 460px;
+  }
+
+  .story-body p { margin-bottom: 16px; }
+  .story-body strong { font-weight: 700; color: var(--black); }
+
+  .story-right {
+    background: var(--mid);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .tl-item {
+    margin-bottom: 36px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: fadeLeft 0.7s ease forwards;
+  }
+
+  .tl-item:nth-child(1) { animation-delay: 0.2s; }
+  .tl-item:nth-child(2) { animation-delay: 0.4s; }
+  .tl-item:nth-child(3) { animation-delay: 0.6s; }
+  .tl-item:nth-child(4) { animation-delay: 0.8s; }
+  .tl-item:nth-child(5) { animation-delay: 1.0s; }
+  .tl-item:nth-child(6) { animation-delay: 1.2s; }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .tl-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.85);
+    line-height: 1.5;
+  }
+
+  .tl-text strong { color: var(--white); font-weight: 600; }
+
+  /* ─── SKILLS GRID ─── */
+  .skills-section {
+    background: var(--black);
+    padding: 100px 60px;
+  }
+
+  .skills-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .skills-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 90px);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .skills-header h2 span { color: var(--gold); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .skill-card {
+    background: var(--mid);
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover { transform: translateY(-4px); }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .skill-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+  }
+
+  /* ─── CHARACTER SECTION ─── */
+  .character-section {
+    background: var(--green);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .character-section::before {
+    content: 'CHARACTER';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 280px;
+    color: rgba(255,255,255,0.04);
+    right: -20px;
+    bottom: -40px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .char-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .char-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .char-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .char-headline em { font-style: italic; color: var(--gold); }
+
+  .char-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.8;
+  }
+
+  .strengths-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-left: 2px solid var(--gold);
+  }
+
+  .strength-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  .strength-name {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .strength-meaning {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.5;
+  }
+
+  /* ─── SCHEDULE ─── */
+  .schedule-section {
+    background: var(--black);
+    padding: 100px 60px;
+  }
+
+  .sched-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .sched-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .sched-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+  }
+
+  .sched-header h2 span { color: var(--orange); }
+
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .sched-day {
+    background: var(--mid);
+    padding: 20px 12px;
+    text-align: center;
+  }
+
+  .sched-day.active {
+    background: var(--green);
+    border-top: 3px solid var(--gold);
+  }
+
+  .day-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+
+  .sched-day.active .day-name { color: var(--gold); }
+
+  .day-sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .session {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 4px;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold-light);
+    line-height: 1.3;
+  }
+
+  .session.game {
+    background: rgba(212,84,26,0.2);
+    color: #e8834a;
+  }
+
+  /* ─── PATHWAY ─── */
+  .pathway-section {
+    background: var(--cream);
+    color: var(--black);
+    padding: 100px 60px;
+  }
+
+  .path-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .path-header {
+    margin-bottom: 60px;
+  }
+
+  .path-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+  }
+
+  .path-header h2 span { color: var(--orange); }
+
+  .path-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .path-step {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .path-step::before {
+    content: attr(data-step);
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.04);
+    right: -10px; bottom: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .step-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .step-items {
+    list-style: none;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    line-height: 2;
+  }
+
+  .step-items li::before {
+    content: '→ ';
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ─── BRAND BLOCK ─── */
+  .brand-block {
+    background: var(--gold);
+    color: var(--black);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-block::before {
+    content: '🏀';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.06;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .brand-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 400;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050505;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 30px;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-heritage {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero, .story { grid-template-columns: 1fr; }
+    .hero-left, .hero-right { padding: 50px 30px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .char-inner { grid-template-columns: 1fr; gap: 40px; }
+    .path-steps { grid-template-columns: 1fr; }
+    .sched-grid { grid-template-columns: repeat(3, 1fr) repeat(4, 1fr); }
+    .skills-section, .character-section, .schedule-section, .pathway-section { padding: 70px 30px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="heritage-flags">
+      <span class="flag">🇮🇪</span>
+      <span class="flag">🇳🇿</span>
+      <span class="flag">🇦🇺</span>
+    </div>
+    <h1 class="hero-name">
+      Michael<br>
+      Joseph<br>
+      <span>O'Keeffe</span>
+    </h1>
+    <p class="hero-tagline">Built in the storm. Built for the big stage.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">6'4"</div>
+        <div class="stat-label">Height</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Years Old</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2h+</div>
+        <div class="stat-label">Daily Training</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Teams</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="number-bg">23</div>
+    <p class="eyebrow">// Combo Guard · Melbourne, Australia</p>
+    <p class="hero-bio">
+      A <strong>6'4 combo guard</strong> with elite shooting range, advanced playmaking and an unshakeable work ethic. A <strong>3-level scorer</strong> — capable of draining 8 threes in a grand final — now competing across U18 and U20 levels simultaneously.<br><br>
+      Irish bloodline. Kiwi roots. Raised on the Melbourne grind. <strong>Destination: North America.</strong>
+    </p>
+    <a class="hero-cta" href="https://www.playhq.com/public/profile/59712cd1-c689-485b-8a38-eb3da98f1254/statistics?tenant=basketball-victoria" target="_blank">
+      📊 View Full Stats →
+    </a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="storm-bar">
+  <div class="ticker">
+    <span>8 THREES · U16 GRAND FINAL</span>
+    <span>VJBL U18 · KEILOR THUNDER</span>
+    <span>U20 SAINTS · PLAYING UP</span>
+    <span>10 HRS GYM WEEKLY</span>
+    <span>BORN WOLLONGONG · 9 NOV 2010</span>
+    <span>IRISH GRIT · AUSSIE GRIND</span>
+    <span>NBA DREAM</span>
+    <span>8 THREES · U16 GRAND FINAL</span>
+    <span>VJBL U18 · KEILOR THUNDER</span>
+    <span>U20 SAINTS · PLAYING UP</span>
+    <span>10 HRS GYM WEEKLY</span>
+    <span>BORN WOLLONGONG · 9 NOV 2010</span>
+    <span>IRISH GRIT · AUSSIE GRIND</span>
+    <span>NBA DREAM</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-left">
+    <p class="section-label">Origin Story</p>
+    <h2 class="story-headline">
+      The moment<br>that <em>changed</em><br>everything.
+    </h2>
+    <div class="story-body">
+      <p>On <strong>27 March 2021</strong>, Michael sat in the stands in Albury, NSW — watching his cousin Rehia compete in a representative basketball tournament.</p>
+      <p>He returned to Melbourne with one decision: <strong>"I'm building this."</strong></p>
+      <p>What followed wasn't handed to him. During Victoria's COVID lockdowns, Michael had reached 95kg — disconnected from movement, routine and purpose. He chose to reclaim it. Not for aesthetics. Not for social media. <strong>For the dream.</strong></p>
+      <p>Daily training after school. 10 kilograms shed. A body rebuilt. A mind shaped. He did it before anyone was watching.</p>
+      <p><em>That's the character that scouts remember.</em></p>
+    </div>
+  </div>
+
+  <div class="story-right">
+    <p class="eyebrow" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:40px;">// Timeline</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">9 Nov 2010</div>
+        <div class="tl-text"><strong>Born in a storm.</strong> Wollongong Hospital, NSW. Irish father, Kiwi mother.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Jan 2017</div>
+        <div class="tl-text"><strong>Moved to Melbourne.</strong> West Footscray — the city that built the grind.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">27 Mar 2021</div>
+        <div class="tl-text"><strong>The spark.</strong> Albury, NSW. Cousin Rehia plays. Michael decides.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021 – 2022</div>
+        <div class="tl-text"><strong>The rebuild.</strong> 95kg during lockdown. Chose discipline. Chose basketball. Every single day.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022 – 2024</div>
+        <div class="tl-text"><strong>The rise.</strong> Hawks domestic. Keilor Thunder VJBL. 8 threes in a grand final. Playing up in U20.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026 →</div>
+        <div class="tl-text"><strong>The target.</strong> US High School pathway. North American dream. Being built every day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="skills-header">
+    <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">// On-Court Profile</p>
+    <h2>The <span>Weapon</span> Stack</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-title">3-Level Scorer</div>
+      <div class="skill-desc">Layups, floaters, mid-range, 3-point — elite range at every zone. Drained 8 threes in a single U16 grand final. Free throw reliability.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-title">Playmaker IQ</div>
+      <div class="skill-desc">Elite short and long passing. Reads defence before the catch. Decision-maker under pressure. Primary playmaker across all three teams.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡</div>
+      <div class="skill-title">Defensive Motor</div>
+      <div class="skill-desc">Closes out at 6'4. Physical enough to guard multiple positions. Bump fake craftiness. Rebounds for position. Plays up in U20 at 15.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📐</div>
+      <div class="skill-title">Versatility</div>
+      <div class="skill-desc">Combo guard (1/2) across three teams. Hawks SG, Keilor Guard/Forward, Saints Guard/Centre. Multi-role, multi-team — all at 15 years old.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTER -->
+<section class="character-section">
+  <div class="character-section">
+    <div class="char-inner">
+      <div>
+        <p class="char-label">// VIA Character Profile</p>
+        <h2 class="char-headline">
+          High character.<br>
+          High discipline.<br>
+          <em>High ceiling.</em>
+        </h2>
+        <p class="char-sub">Most athletes have the physical gifts. Michael's VIA Strengths Profile reveals something rarer — the internal architecture to build long-term.</p>
+      </div>
+      <div class="strengths-list">
+        <div class="strength-item">
+          <span class="strength-rank">1</span>
+          <div>
+            <div class="strength-name">Love</div>
+            <div class="strength-meaning">Genuine investment in relationships and team — the glue coaches count on.</div>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-rank">2</span>
+          <div>
+            <div class="strength-name">Self-Regulation</div>
+            <div class="strength-meaning">The reason he showed up every day after school even when no one was watching.</div>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-rank">3</span>
+          <div>
+            <div class="strength-name">Gratitude</div>
+            <div class="strength-meaning">Understands the opportunity. Doesn't take it for granted. Uncommon at 15.</div>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-rank">4</span>
+          <div>
+            <div class="strength-name">Hope</div>
+            <div class="strength-meaning">Drives toward a defined future. Purpose-led. Exactly what scouts and coaches want to see.</div>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-rank">5</span>
+          <div>
+            <div class="strength-name">Judgment</div>
+            <div class="strength-meaning">Makes smart decisions. On the court and off it. Coachable by design.</div>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-rank">6</span>
+          <div>
+            <div class="strength-name">Appreciation of Excellence</div>
+            <div class="strength-meaning">Recognises greatness. Studies it. Chases it. Doesn't settle.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule-section">
+  <div class="sched-inner">
+    <div class="sched-header">
+      <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">// Weekly Commitment</p>
+      <h2>The <span>Grind</span> Is Real</h2>
+      <p style="margin-top:16px;font-size:15px;font-weight:300;color:var(--grey);">Minimum 2 hours training daily. School full-time. Three teams. This is the schedule.</p>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-day active">
+        <div class="day-name">Mon</div>
+        <div class="day-sessions">
+          <div class="session">3:30–5pm<br>Solo Train</div>
+          <div class="session">5–6pm<br>Hawks Domestic</div>
+        </div>
+      </div>
+      <div class="sched-day active">
+        <div class="day-name">Tue</div>
+        <div class="day-sessions">
+          <div class="session">3:30–5pm<br>Solo Train</div>
+          <div class="session">7:30–9pm<br>Keilor U18</div>
+        </div>
+      </div>
+      <div class="sched-day">
+        <div class="day-name">Wed</div>
+        <div class="day-sessions">
+          <div class="session">3:30–5pm<br>Solo Train</div>
+        </div>
+      </div>
+      <div class="sched-day active">
+        <div class="day-name">Thu</div>
+        <div class="day-sessions">
+          <div class="session">3:30–5pm<br>Solo Train</div>
+          <div class="session">6–7:30pm<br>Keilor Training</div>
+        </div>
+      </div>
+      <div class="sched-day active">
+        <div class="day-name">Fri</div>
+        <div class="day-sessions">
+          <div class="session">3:30–5pm<br>Solo Train</div>
+          <div class="session game">Evening<br>Keilor GAME</div>
+        </div>
+      </div>
+      <div class="sched-day active">
+        <div class="day-name">Sat</div>
+        <div class="day-sessions">
+          <div class="session game">Hawks<br>GAME</div>
+        </div>
+      </div>
+      <div class="sched-day active">
+        <div class="day-name">Sun</div>
+        <div class="day-sessions">
+          <div class="session game">Saints U20<br>GAME</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:30px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--grey);">+ 10 HOURS GYM WEEKLY · YEAR 10 FULL-TIME · CHEMISTRY · PHYSICS</p>
+  </div>
+</section>
+
+<!-- PATHWAY -->
+<section class="pathway-section">
+  <div class="path-inner">
+    <div class="path-header">
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;">// North American Pathway</p>
+      <h2>The <span>Plan.</span></h2>
+    </div>
+    <div class="path-steps">
+      <div class="path-step" data-step="01">
+        <div class="step-period">2025 – 2026 · Age 15–16</div>
+        <div class="step-title">Development<br>Year</div>
+        <ul class="step-items">
+          <li>Speed & lateral quickness priority</li>
+          <li>Shooting form locking in</li>
+          <li>VJBL division push</li>
+          <li>Full game film library building</li>
+          <li>Highlight reel creation</li>
+          <li>State program pursuit</li>
+          <li>Digital athlete profile launch</li>
+        </ul>
+      </div>
+      <div class="path-step" data-step="02">
+        <div class="step-period">Late 2026 · Age 16</div>
+        <div class="step-title">Exposure<br>Phase</div>
+        <ul class="step-items">
+          <li>US prep school conversations begin</li>
+          <li>Canada pathway exploration</li>
+          <li>Exposure tournament travel</li>
+          <li>Recruiter-ready film package</li>
+          <li>Positional identity locked as combo guard</li>
+          <li>Strength & athleticism leap</li>
+        </ul>
+      </div>
+      <div class="path-step" data-step="03">
+        <div class="step-period">2027 · Age 16–17</div>
+        <div class="step-title">North<br>America</div>
+        <ul class="step-items">
+          <li>US High School entry</li>
+          <li>OR Canada prep year</li>
+          <li>AAU / exposure circuit</li>
+          <li>NCAA radar building</li>
+          <li>International recruit pathway</li>
+          <li>NBL1 fallback strong</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND BLOCK -->
+<section class="brand-block">
+  <div class="brand-tagline">
+    Irish Grit.<br>Aussie Grind.<br>NBA Dream.
+  </div>
+  <p class="brand-sub">Storm-born. Rebuilt daily. A disciplined, resilient, funny, humble young man building a legacy one rep at a time.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Michael Joseph O'Keeffe</div>
+  <div class="footer-links">
+    <a href="https://www.playhq.com/public/profile/59712cd1-c689-485b-8a38-eb3da98f1254/statistics?tenant=basketball-victoria" target="_blank">Stats Profile</a>
+    <a href="#">Highlight Reel</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-heritage">🇮🇪 Cork · 🇳🇿 Auckland · 🇦🇺 Melbourne · Born 2010</div>
+</footer>
+
+</body>
+</html>
